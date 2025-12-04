@@ -6,7 +6,7 @@
 /*   By: flauweri <flauweri@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/23 20:13:29 by flauweri          #+#    #+#             */
-/*   Updated: 2025/12/04 15:12:28 by flauweri         ###   ########.fr       */
+/*   Updated: 2025/12/04 17:55:30 by flauweri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,19 +21,20 @@ static int	ft_recursive_nbr(unsigned int n)
 	if ((n / 10) > 0)
 		count = ft_recursive_nbr(n / 10);
 	m = n % 10 + '0';
-	return (count += write(1, &m, 1));
+	return (s_write(&count, write(1, &m, 1)));
 }
 
 int	ft_putnbr(int n)
 {
 	int	count;
 
+	count = 0;
 	if (n < 0)
 	{
 		count = write(1, "-", 1);
-		count += ft_recursive_nbr(n * (-1));
+		s_write(&count, ft_recursive_nbr(n * (-1)));
 	}
 	else
-		count = ft_recursive_nbr(n);
+		s_write(&count, ft_recursive_nbr(n));
 	return (count);
 }

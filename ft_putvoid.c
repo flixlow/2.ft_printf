@@ -6,7 +6,7 @@
 /*   By: flauweri <flauweri@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/24 08:56:58 by flauweri          #+#    #+#             */
-/*   Updated: 2025/12/04 15:12:33 by flauweri         ###   ########.fr       */
+/*   Updated: 2025/12/04 17:58:44 by flauweri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int	ft_recursive(unsigned long a)
 	count = 0;
 	if ((a / 16) > 0)
 		count = ft_recursive(a / 16);
-	return (count += write(1, &str[a % 16], 1));
+	return (s_write(&count, write(1, &str[a % 16], 1)));
 }
 
 int	ft_putvoid(void *n)
@@ -29,10 +29,11 @@ int	ft_putvoid(void *n)
 	unsigned long	a;
 	int				count;
 
+	count = 0;
 	a = (unsigned long)n;
 	if (n == 0)
-		return (write(1, "(nil)", 5));
-	count = write(1, "0x", 2);
-	count += ft_recursive(a);
+		return (s_write(&count, write(1, "(nil)", 5)));
+	s_write(&count, write(1, "0x", 2));
+	s_write(&count, ft_recursive(a));
 	return (count);
 }
