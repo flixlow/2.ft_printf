@@ -6,7 +6,7 @@
 /*   By: flauweri <flauweri@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/23 20:13:29 by flauweri          #+#    #+#             */
-/*   Updated: 2025/11/24 15:28:39 by flauweri         ###   ########.fr       */
+/*   Updated: 2025/12/04 15:12:25 by flauweri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,11 +23,3 @@ int	ft_putnbr_un(unsigned int n)
 	m = n % 10 + '0';
 	return (count += write(1, &(m), 1));
 }
-/*int	main(void)
-{
-	unsigned int	n;
-
-	n = 4566213;
-	ft_putnbr_un(n);
-	return (0);
-}*/

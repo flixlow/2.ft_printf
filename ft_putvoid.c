@@ -6,7 +6,7 @@
 /*   By: flauweri <flauweri@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/24 08:56:58 by flauweri          #+#    #+#             */
-/*   Updated: 2025/11/25 11:29:21 by flauweri         ###   ########.fr       */
+/*   Updated: 2025/12/04 15:12:33 by flauweri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,12 +36,3 @@ int	ft_putvoid(void *n)
 	count += ft_recursive(a);
 	return (count);
 }
-
-/*int	main(void)
-{
-	int	x = 32;
-
-	ft_putvoid((void*)64);
-	__builtin_printf("\n%p", (void *)64);
-	return (0);
-}*/

@@ -6,7 +6,7 @@
 /*   By: flauweri <flauweri@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/23 20:13:29 by flauweri          #+#    #+#             */
-/*   Updated: 2025/11/24 15:28:45 by flauweri         ###   ########.fr       */
+/*   Updated: 2025/12/04 15:12:28 by flauweri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,12 +37,3 @@ int	ft_putnbr(int n)
 		count = ft_recursive_nbr(n);
 	return (count);
 }
-
-/*int	main(void)
-{
-	int	n;
-
-	n = 1232426;
-	ft_putnbr(n);
-	return (0);
-}*/
