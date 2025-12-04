@@ -6,7 +6,7 @@
 #    By: flauweri <flauweri@student.42lyon.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/19 16:38:39 by flauweri          #+#    #+#              #
-#    Updated: 2025/12/04 15:05:43 by flauweri         ###   ########.fr        #
+#    Updated: 2025/12/04 18:06:29 by flauweri         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -21,7 +21,8 @@ SRC = ft_printf.c \
 			ft_putvoid.c \
 			ft_putnbr_un.c \
 			ft_putnbr_base.c \
-			ft_putnbr_base_upper.c
+			ft_putnbr_base_upper.c \
+			s_write.c
 
 OBJ = $(SRC:%.c=%.o)
 

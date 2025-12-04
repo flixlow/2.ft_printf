@@ -6,20 +6,11 @@
 /*   By: flauweri <flauweri@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/19 16:38:53 by flauweri          #+#    #+#             */
-/*   Updated: 2025/12/04 17:41:35 by flauweri         ###   ########.fr       */
+/*   Updated: 2025/12/04 18:16:29 by flauweri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
-
-int	s_write(int *count, int re)
-{
-	if (*count == (-1) || re == (-1))
-		return (*count);
-	else
-		*count += re;
-	return (*count);
-}
 
 static int	ft_selector(va_list args, char c)
 {
@@ -74,15 +65,15 @@ int	ft_printf(const char *str, ...)
 {
     int             count;
     //void	        *a;
-	char	        c = 'f';
-	char	        *str = "World";
-	//int	            n = 42;
+	//char	        c = 'f';
+	//char	        *str = "World";
+	int	            n = 42;
 	//unsigned int	n = 4294967295;
 
 	//count = ft_printf("Station %c", c);
 	//count = ft_printf("Hello %s", str);
-	count = ft_printf("Station %c ,Hello %s", c, str);
-	//count = ft_printf("Ecole %d", n);
+	//count = ft_printf("Station %c ,Hello %s", c, str);
+	count = ft_printf("Ecole %d", n);
 	//count = ft_printf("Ecole %i", n);
 	//count = ft_printf("Nombre positif : %u", n);
 	//count = ft_printf("%x", 4294967295);
