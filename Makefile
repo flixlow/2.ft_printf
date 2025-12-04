@@ -6,7 +6,7 @@
 #    By: flauweri <flauweri@student.42lyon.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/19 16:38:39 by flauweri          #+#    #+#              #
-#    Updated: 2025/11/24 12:51:40 by flauweri         ###   ########.fr        #
+#    Updated: 2025/12/04 07:42:18 by flauweri         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -30,7 +30,7 @@ all : $(NAME)
 $(NAME) : $(OBJ)
 	ar cr $(NAME) $(OBJ)
 
-%.o: %.c
+%.o: %.c $(NAME)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean :
