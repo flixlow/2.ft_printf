@@ -6,11 +6,20 @@
 /*   By: flauweri <flauweri@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/19 16:38:53 by flauweri          #+#    #+#             */
-/*   Updated: 2025/12/04 15:12:15 by flauweri         ###   ########.fr       */
+/*   Updated: 2025/12/04 17:32:56 by flauweri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
+
+int	s_write(int *count, int re)
+{
+	if (*count == (-1) || re == (-1))
+		return (*count);
+	else
+		*count += re;
+	return (*count);
+}
 
 static int	ft_selector(va_list args, char c)
 {
@@ -50,13 +59,41 @@ int	ft_printf(const char *str, ...)
 		j = 0;
 		while (str[i + j] && str[i + j] != '%')
 			j++;
-		count += write(1, &str[i], j);
+		s_write(&count, write(1, &str[i], j));
 		i += j;
 		if (str[i] == '%' && str[i + 1] != 0)
-			count += ft_selector(args, str[i + 1]);
+			s_write(&count, ft_selector(args, str[i + 1]));
 		if (str[i] && str[i + 1])
 			i = i + 2;
 	}
 	va_end(args);
 	return (count);
 }
+
+/*int main(void)
+{
+    int             count;
+    //void	        *a;
+	char	        c = 'f';
+	char	        *str = "World";
+	//int	            n = 42;
+	//unsigned int	n = 4294967295;
+
+	//count = ft_printf("Station %c", c);
+	//count = ft_printf("Hello %s", str);
+	count = ft_printf("Station %c ,Hello %s", c, str);
+	//count = ft_printf("Ecole %d", n);
+	//count = ft_printf("Ecole %i", n);
+	//count = ft_printf("Nombre positif : %u", n);
+	//count = ft_printf("%x", 4294967295);
+	//count = ft_printf("%X", 4294967295);
+	//count = ft_printf("100%% sur le projet %s", str);
+	//count = ft_printf("adress : %p", a);
+	//count += ft_printf("%c", '0');
+	//count += ft_printf(" NULL %s NULL ", (char *)0);
+	//__builtin_printf("%d\n", __builtin_printf(" %p %p ", (void*)0, (void*)0));
+	//ft_printf("%d\n", ft_printf(" %p %p ", (void*)0, (void*)0));
+    //__builtin(printf("%d"))
+    ft_printf("\n%d", count);
+	return (0);
+}*/
