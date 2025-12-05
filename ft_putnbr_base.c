@@ -6,13 +6,13 @@
 /*   By: flauweri <flauweri@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/24 09:31:52 by flauweri          #+#    #+#             */
-/*   Updated: 2025/12/04 17:30:38 by flauweri         ###   ########.fr       */
+/*   Updated: 2025/12/05 10:26:32 by flauweri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_putnbr_base(unsigned int n)
+int	ft_putnbr_base(unsigned long n)
 {
 	int		count;
 	char	*str;
@@ -21,5 +21,6 @@ int	ft_putnbr_base(unsigned int n)
 	str = "0123456789abcdef";
 	if ((n / 16) > 0)
 		count = ft_putnbr_base(n / 16);
-	return (s_write(&count, write(1, &str[n % 16], 1)));
+	s_write(&count, write(1, &str[n % 16], 1));
+	return (count);
 }

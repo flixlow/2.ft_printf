@@ -6,7 +6,7 @@
 /*   By: flauweri <flauweri@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/19 16:38:53 by flauweri          #+#    #+#             */
-/*   Updated: 2025/12/04 18:16:29 by flauweri         ###   ########.fr       */
+/*   Updated: 2025/12/05 10:11:01 by flauweri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,15 +65,15 @@ int	ft_printf(const char *str, ...)
 {
     int             count;
     //void	        *a;
-	//char	        c = 'f';
-	//char	        *str = "World";
+	char	        c = 'f';
+	char	        *str = "World";
 	int	            n = 42;
 	//unsigned int	n = 4294967295;
 
 	//count = ft_printf("Station %c", c);
 	//count = ft_printf("Hello %s", str);
-	//count = ft_printf("Station %c ,Hello %s", c, str);
-	count = ft_printf("Ecole %d", n);
+	count = ft_printf("Station %c ,Hello %s, Ecole %d", c, str, n);
+	//count = ft_printf("Ecole %d", n);
 	//count = ft_printf("Ecole %i", n);
 	//count = ft_printf("Nombre positif : %u", n);
 	//count = ft_printf("%x", 4294967295);

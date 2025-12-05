@@ -6,17 +6,16 @@
 /*   By: flauweri <flauweri@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 18:05:26 by flauweri          #+#    #+#             */
-/*   Updated: 2025/12/04 18:05:52 by flauweri         ###   ########.fr       */
+/*   Updated: 2025/12/05 09:40:32 by flauweri         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	s_write(int *count, int re)
+void	s_write(int *count, int re)
 {
 	if (*count == (-1) || re == (-1))
-		return (*count);
+		*count = (-1);
 	else
 		*count += re;
-	return (*count);
 }

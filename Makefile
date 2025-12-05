@@ -6,7 +6,7 @@
 #    By: flauweri <flauweri@student.42lyon.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/19 16:38:39 by flauweri          #+#    #+#              #
-#    Updated: 2025/12/04 18:06:29 by flauweri         ###   ########.fr        #
+#    Updated: 2025/12/05 11:06:11 by flauweri         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -24,6 +24,8 @@ SRC = ft_printf.c \
 			ft_putnbr_base_upper.c \
 			s_write.c
 
+DEPS = $(OBJ:%.o=%.d)
+
 OBJ = $(SRC:%.c=%.o)
 
 all : $(NAME)
@@ -32,10 +34,10 @@ $(NAME) : $(OBJ)
 	ar cr $(NAME) $(OBJ)
 
 %.o: %.c
-	$(CC) $(CFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) -c $< -o $@ -MD -MP -MF $(patsubst %.o, %.d, $@)
 
 clean :
-	rm -f $(OBJ)
+	rm -f $(OBJ) $(DEPS)
 
 fclean : clean
 	rm -f $(NAME)
@@ -43,3 +45,5 @@ fclean : clean
 re : fclean all
 
 .PHONY : all clean fclean re
+
+-include $(DEPS)
